@@ -4,6 +4,19 @@ An ESP32-based dual-parameter monitoring prototype (**Team: Appliance Doctor**, 
 
 ---
 
+## System Architecture & Diagrams
+
+### Block Diagram
+![Block Diagram](docs/images/block_diagram.png)
+
+### Circuit Diagram
+![Circuit Diagram](docs/images/circuit_diagram.png)
+
+### Program Flowchart
+![Flowchart](docs/images/flowchart.png)
+
+---
+
 ## Hardware Architecture
 
 | Component | Qty | Interface / Pin (ESP32) | Role |
@@ -44,6 +57,30 @@ Reviewing the original mini-project report and prototype revealed several hardwa
 ```bash
 pio run -t upload -t monitor
 ```
+
+---
+
+## Prototype & Output Results
+
+### Breadboard Setup
+![Breadboard Setup](docs/images/breadboard_setup.png)
+
+### Water Level High Alert
+![Output - Water High](docs/images/output_water_high.png)
+
+### Load Current High Alert
+![Output - Current High](docs/images/output_current_high.png)
+
+### Both Water & Current High Alert
+![Output - Both High](docs/images/output_both_high.png)
+
+---
+
+## Firmware
+
+- **Original Report Code**: [prognosys_home_original.ino](firmware/original_report_code/prognosys_home_original.ino)
+- **Improved Firmware** (32-sample ADC averaging, `fabsf()`, non-blocking `millis()`, divider scaling): [prognosys_home.ino](firmware/prognosys_home/prognosys_home.ino)
+- **Zero-Current Calibration Sketch**: [acs712_offset_calibration.ino](firmware/calibration/acs712_offset_calibration.ino)
 
 ---
 
